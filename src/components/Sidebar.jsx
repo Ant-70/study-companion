@@ -23,10 +23,8 @@ const menuItems = [
   { name: "My Progress", icon: TrendingUp },
 ];
 
-function Sidebar() {
-  const [activeItem, setActiveItem] = useState("Dashboard");
-  const [collapsed, setCollapsed] = useState(false);
-
+function Sidebar({ activeItem, onNavigate }) {
+const [collapsed, setCollapsed] = useState(false);
   return (
     <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
 
@@ -67,7 +65,7 @@ function Sidebar() {
               className={`nav-item ${
                 activeItem === item.name ? "active" : ""
               }`}
-              onClick={() => setActiveItem(item.name)}
+              onClick={() => onNavigate(item.name)}
               title={collapsed ? item.name : ""}
             >
               <Icon size={20} strokeWidth={1.8} />
@@ -86,7 +84,7 @@ function Sidebar() {
           className={`nav-item ${
             activeItem === "Settings" ? "active" : ""
           }`}
-          onClick={() => setActiveItem("Settings")}
+          onClick={() => onNavigate("Settings")}
           title={collapsed ? "Settings" : ""}
         >
           <Settings size={20} strokeWidth={1.8} />
