@@ -1,0 +1,88 @@
+
+.quick-actions-section {
+  margin-top: 32px;
+  margin-bottom: 30px;
+}
+
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quick-action-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 17px;
+  text-align: left;
+  background: #fffefa;
+  border: 1px solid #eeeae0;
+  border-radius: 13px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quick-action-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(41, 70, 94, 0.06);
+}
+
+.quick-action-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+}
+
+.quick-action-icon.blue {
+  background: #eaf2f8;
+  color: #426a86;
+}
+
+.quick-action-icon.peach {
+  background: #f8efe8;
+  color: #a46d58;
+}
+
+.quick-action-icon.yellow {
+  background: #f5f0e3;
+  color: #b98248;
+}
+
+.quick-action-icon.green {
+  background: #eef1f0;
+  color: #58776d;
+}
+
+.quick-action-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.quick-action-details h3 {
+  font-size: 12px;
+  font-weight: 600;
+  color: #36546a;
+  margin-bottom: 5px;
+}
+
+.quick-action-details p {
+  font-size: 10px;
+  color: #8999a3;
+}
+
+.quick-action-arrow {
+  flex-shrink: 0;
+  color: #9baab3;
+}
+
+@media (max-width: 600px) {
+  .quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+}

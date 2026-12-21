@@ -1,0 +1,92 @@
+
+.overview-section {
+  margin-top: 32px;
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  color: #29465e;
+  margin-bottom: 5px;
+}
+
+.section-heading p {
+  font-size: 12px;
+  color: #8a989f;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.overview-card {
+  background: #fffefa;
+  border: 1px solid #eeeae0;
+  border-radius: 14px;
+  padding: 20px;
+  min-height: 155px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.overview-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 18px rgba(41, 70, 94, 0.06);
+}
+
+.overview-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.overview-icon.blue {
+  background: #eaf2f8;
+  color: #426a86;
+}
+
+.overview-icon.peach {
+  background: #f8efe8;
+  color: #a46d58;
+}
+
+.overview-icon.yellow {
+  background: #f5f0e3;
+  color: #b98248;
+}
+
+.overview-card h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 500;
+  color: #29465e;
+  margin-bottom: 4px;
+}
+
+.overview-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #49657a;
+  margin-bottom: 5px;
+}
+
+.overview-card span {
+  font-size: 11px;
+  color: #99a4aa;
+}
+
+@media (max-width: 900px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}

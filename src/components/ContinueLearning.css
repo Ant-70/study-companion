@@ -1,0 +1,104 @@
+
+.continue-section {
+  margin-top: 32px;
+}
+
+.learning-card {
+  background: #fffefa;
+  border: 1px solid #eeeae0;
+  border-radius: 14px;
+  padding: 22px;
+  max-width: 100%;
+}
+
+.learning-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.learning-category {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #426a86;
+  background: #eaf2f8;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.last-studied {
+  color: #99a4aa;
+  font-size: 11px;
+}
+
+.learning-card h3 {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #29465e;
+  margin-bottom: 7px;
+}
+
+.learning-topic {
+  font-size: 12px;
+  color: #8999a3;
+  margin-bottom: 22px;
+}
+
+.learning-progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: #718493;
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+.learning-progress-info strong {
+  color: #315c78;
+}
+
+.learning-progress-bar {
+  height: 7px;
+  width: 100%;
+  background: #e8edf0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.learning-progress-fill {
+  height: 100%;
+  width: 65%;
+  background: #7299b1;
+  border-radius: 10px;
+}
+
+.continue-btn {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 16px;
+  background: #315c78;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.continue-btn:hover {
+  background: #24465e;
+}
+
+@media (max-width: 550px) {
+  .learning-card-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

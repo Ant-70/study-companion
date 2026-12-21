@@ -1,0 +1,111 @@
+
+.weekly-section {
+  margin-top: 32px;
+  margin-bottom: 30px;
+}
+
+.weekly-card {
+  background: #fffefa;
+  border: 1px solid #eeeae0;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.weekly-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.weekly-label {
+  font-size: 11px;
+  color: #8999a3;
+}
+
+.weekly-card-header h3 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 500;
+  color: #29465e;
+  margin-top: 5px;
+}
+
+.weekly-card-header h3 small {
+  font-family: inherit;
+  font-size: 13px;
+  color: #8999a3;
+}
+
+.weekly-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #eaf2f8;
+  color: #426a86;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weekly-chart {
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 15px;
+  padding-top: 15px;
+  border-bottom: 1px solid #eeeae0;
+}
+
+.chart-column {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.chart-value {
+  font-size: 10px;
+  color: #718493;
+  height: 14px;
+}
+
+.chart-bar-wrapper {
+  width: 100%;
+  max-width: 34px;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+.chart-bar {
+  width: 100%;
+  min-height: 0;
+  background: #9bb9ca;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.3s ease;
+}
+
+.chart-column:nth-child(4) .chart-bar {
+  background: #426a86;
+}
+
+.chart-day {
+  font-size: 10px;
+  color: #8999a3;
+  padding-bottom: 9px;
+}
+
+@media (max-width: 550px) {
+  .weekly-card {
+    padding: 16px;
+  }
+
+  .weekly-chart {
+    gap: 7px;
+  }
+}

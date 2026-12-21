@@ -1,0 +1,137 @@
+
+.study-plan-section {
+  margin-top: 32px;
+}
+
+.study-plan-card {
+  background: #fffefa;
+  border: 1px solid #eeeae0;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.study-plan-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.study-plan-header h3 {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: #29465e;
+  margin-bottom: 5px;
+}
+
+.study-plan-header p {
+  font-size: 11px;
+  color: #99a4aa;
+}
+
+.task-count {
+  background: #eaf2f8;
+  color: #426a86;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.study-task-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.study-task {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 0;
+  border-top: 1px solid #f0eee8;
+}
+
+.task-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+}
+
+.task-icon.blue {
+  background: #eaf2f8;
+  color: #426a86;
+}
+
+.task-icon.peach {
+  background: #f8efe8;
+  color: #a46d58;
+}
+
+.task-icon.yellow {
+  background: #f5f0e3;
+  color: #b98248;
+}
+
+.task-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-details h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #36546a;
+  margin-bottom: 4px;
+}
+
+.task-details p {
+  font-size: 11px;
+  color: #8999a3;
+  margin-bottom: 6px;
+}
+
+.task-details span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #a0a9ae;
+}
+
+.task-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #718493;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.task-checkbox input {
+  accent-color: #426a86;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.study-task.completed .task-details h4 {
+  color: #91a0a7;
+  text-decoration: line-through;
+}
+
+@media (max-width: 550px) {
+  .study-task {
+    gap: 10px;
+  }
+
+  .task-checkbox span {
+    display: none;
+  }
+}
