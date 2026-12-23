@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { FileText, ClipboardList, Code2, CalendarDays } from "lucide-react";
+import { FileText, ClipboardList, Code2 } from "lucide-react";
 import "./UpcomingDeadlines.css";
 
 const initialDeadlines = [

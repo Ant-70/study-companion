@@ -1,55 +1,34 @@
-
 import { useState } from "react";
 import { Lightbulb, ArrowRight } from "lucide-react";
+import { STUDY_TIPS } from "../data/mockData";
+import { TapeStrip } from "./NotebookDoodles";
 import "./StudyTip.css";
-
-const tips = [
-  {
-    title: "Don't just reread. Test yourself.",
-    description:
-      "Active recall helps you identify what you actually remember instead of what merely looks familiar.",
-  },
-  {
-    title: "Take short breaks between sessions.",
-    description:
-      "A short break after focused work can help you return with better attention.",
-  },
-  {
-    title: "Break big topics into smaller tasks.",
-    description:
-      "Small, clear goals make difficult subjects easier to approach and complete.",
-  },
-  {
-    title: "Revise before moving to a new topic.",
-    description:
-      "A quick review of previous concepts helps strengthen your understanding.",
-  },
-];
 
 function StudyTip() {
   const [currentTip, setCurrentTip] = useState(0);
 
   const nextTip = () => {
-    setCurrentTip((previous) => (previous + 1) % tips.length);
+    setCurrentTip((previous) => (previous + 1) % STUDY_TIPS.length);
   };
 
   return (
     <section className="study-tip-section">
-      <div className="study-tip-card">
+      <div className="study-tip-card notebook-card">
+        <TapeStrip />
         <div className="study-tip-heading">
           <div className="study-tip-icon">
-            <Lightbulb size={20} />
+            <Lightbulb size={18} />
           </div>
-          <span>A LITTLE STUDY REMINDER</span>
+          <span className="hand-note">a little notebook reminder</span>
         </div>
 
-        <h3>{tips[currentTip].title}</h3>
+        <h3>{STUDY_TIPS[currentTip].title}</h3>
 
-        <p>{tips[currentTip].description}</p>
+        <p>{STUDY_TIPS[currentTip].description}</p>
 
-        <button className="next-tip-btn" onClick={nextTip}>
-          Next tip
-          <ArrowRight size={15} />
+        <button type="button" className="next-tip-btn" onClick={nextTip}>
+          Next note
+          <ArrowRight size={14} />
         </button>
       </div>
     </section>

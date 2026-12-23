@@ -1,70 +1,67 @@
-
 .study-tip-section {
-  margin-top: 32px;
-  margin-bottom: 30px;
+  margin-top: 24px;
 }
 
 .study-tip-card {
-  background: #eaf2f8;
-  border: 1px solid #dce8ef;
-  border-radius: 14px;
-  padding: 25px;
+  background: var(--blue-bg);
+  border: 1px solid var(--blue-border);
+  border-radius: 16px;
+  padding: 22px 24px;
 }
 
 .study-tip-heading {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 17px;
+  gap: 9px;
+  margin-bottom: 10px;
 }
 
 .study-tip-icon {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  background: #d6e7f0;
-  color: #426a86;
+  border-radius: 9px;
+  background: #d6e6f1;
+  color: var(--blue-ink);
 }
 
 .study-tip-heading span {
-  color: #648198;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.2px;
+  color: #4f728b;
+  font-size: 20px;
+  line-height: 1;
 }
 
 .study-tip-card h3 {
-  font-family: Georgia, serif;
-  font-size: 21px;
+  font-family: var(--font-serif);
+  font-size: 20px;
   font-weight: 500;
-  color: #29465e;
-  margin-bottom: 9px;
+  color: var(--ink-deep);
+  margin-bottom: 6px;
 }
 
 .study-tip-card p {
-  max-width: 600px;
-  color: #61798a;
-  font-size: 12px;
-  line-height: 1.7;
+  max-width: 640px;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .next-tip-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  margin-top: 18px;
+  gap: 6px;
+  margin-top: 14px;
   padding: 0;
   border: none;
   background: transparent;
-  color: #315c78;
-  font-size: 11px;
+  color: var(--blue-ink);
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .next-tip-btn:hover {
-  color: #203d55;
+  color: var(--ink-deep);
 }

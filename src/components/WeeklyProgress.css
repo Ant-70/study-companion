@@ -1,61 +1,61 @@
-
 .weekly-section {
-  margin-top: 32px;
-  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
 }
 
 .weekly-card {
-  background: #fffefa;
-  border: 1px solid #eeeae0;
-  border-radius: 14px;
-  padding: 24px;
+  padding: 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .weekly-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 28px;
+  margin-bottom: 22px;
 }
 
 .weekly-label {
-  font-size: 11px;
-  color: #8999a3;
+  font-size: 11.5px;
+  color: var(--ink-muted);
 }
 
 .weekly-card-header h3 {
-  font-family: Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 27px;
   font-weight: 500;
-  color: #29465e;
-  margin-top: 5px;
+  color: var(--ink-deep);
+  margin-top: 3px;
 }
 
 .weekly-card-header h3 small {
-  font-family: inherit;
+  font-family: var(--font-body);
   font-size: 13px;
-  color: #8999a3;
+  color: var(--ink-muted);
 }
 
 .weekly-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
-  background: #eaf2f8;
-  color: #426a86;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--blue-bg);
+  color: var(--blue-ink);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .weekly-chart {
-  height: 150px;
+  height: 165px;
+  margin-top: auto;
   display: flex;
   align-items: flex-end;
   justify-content: space-around;
-  gap: 15px;
-  padding-top: 15px;
-  border-bottom: 1px solid #eeeae0;
+  gap: 14px;
+  padding-top: 12px;
+  border-bottom: 1px dashed var(--paper-border-strong);
 }
 
 .chart-column {
@@ -65,12 +65,12 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 7px;
 }
 
 .chart-value {
-  font-size: 10px;
-  color: #718493;
+  font-size: 10.5px;
+  color: var(--ink-muted);
   height: 14px;
 }
 
@@ -84,28 +84,18 @@
 
 .chart-bar {
   width: 100%;
-  min-height: 0;
-  background: #9bb9ca;
-  border-radius: 6px 6px 0 0;
+  min-height: 2px;
+  background: #a5c0d1;
+  border-radius: 7px 7px 0 0;
   transition: height 0.3s ease;
 }
 
 .chart-column:nth-child(4) .chart-bar {
-  background: #426a86;
+  background: #3f6f8e;
 }
 
 .chart-day {
-  font-size: 10px;
-  color: #8999a3;
-  padding-bottom: 9px;
-}
-
-@media (max-width: 550px) {
-  .weekly-card {
-    padding: 16px;
-  }
-
-  .weekly-chart {
-    gap: 7px;
-  }
+  font-size: 11px;
+  color: var(--ink-muted);
+  padding-bottom: 8px;
 }

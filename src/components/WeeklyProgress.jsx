@@ -1,46 +1,43 @@
-
 import { TrendingUp } from "lucide-react";
+import { WEEKLY_STUDY_DATA } from "../data/mockData";
+import { useApp } from "../context/AppContext";
 import "./WeeklyProgress.css";
 
-const weeklyData = [
-  { day: "Mon", hours: 1.5 },
-  { day: "Tue", hours: 2.5 },
-  { day: "Wed", hours: 1 },
-  { day: "Thu", hours: 3 },
-  { day: "Fri", hours: 2 },
-  { day: "Sat", hours: 2.5 },
-  { day: "Sun", hours: 0 },
-];
-
 function WeeklyProgress() {
-  const totalHours = weeklyData.reduce(
+  const { profile } = useApp();
+
+  const totalHours = WEEKLY_STUDY_DATA.reduce(
     (total, item) => total + item.hours,
     0
   );
 
-  const maxHours = Math.max(...weeklyData.map((item) => item.hours), 1);
+  const maxHours = Math.max(...WEEKLY_STUDY_DATA.map((item) => item.hours), 1);
 
   return (
     <section className="weekly-section">
       <div className="section-heading">
-        <h2>Weekly Progress</h2>
-        <p>Your study consistency this week</p>
+        <div>
+          <h2>Weekly Study Rhythm</h2>
+          <p>Goal: {profile.weeklyGoalHours} hours per week</p>
+        </div>
       </div>
 
-      <div className="weekly-card">
+      <div className="weekly-card notebook-card">
         <div className="weekly-card-header">
           <div>
             <span className="weekly-label">Total Study Time</span>
-            <h3>{totalHours} <small>hours</small></h3>
+            <h3>
+              {totalHours.toFixed(1)} <small>hours</small>
+            </h3>
           </div>
 
           <div className="weekly-icon">
-            <TrendingUp size={21} />
+            <TrendingUp size={19} />
           </div>
         </div>
 
         <div className="weekly-chart">
-          {weeklyData.map((item) => (
+          {WEEKLY_STUDY_DATA.map((item) => (
             <div className="chart-column" key={item.day}>
               <span className="chart-value">
                 {item.hours > 0 ? `${item.hours}h` : ""}

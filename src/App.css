@@ -1,34 +1,162 @@
-
 .app-container {
   display: flex;
   min-height: 100vh;
   width: 100%;
-  background-color: #fbf8f0;
+  background: transparent;
 }
 
 .main-content {
   flex: 1;
   min-width: 0;
-  padding: 40px;
-  color: #29465e;
+  padding: 28px 38px 56px;
+  color: var(--ink);
+  max-width: 1320px;
+  margin: 0 auto;
 }
 
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  gap: 24px;
-  margin-top: 24px;
-  align-items: stretch;
-}
-
-.secondary-grid {
-  grid-template-columns: 1.2fr 1fr;
-  margin-top: 24px;
+  gap: 22px;
+  margin-top: 22px;
   align-items: start;
 }
 
-@media (max-width: 600px) {
-  .dashboard-grid {
+.secondary-grid {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 22px;
+  align-items: start;
+}
+
+.agent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.agent-pill.auto,
+.agent-pill.orchestrator {
+  background: var(--lavender-bg);
+  border-color: var(--lavender-border);
+  color: var(--lavender-ink);
+}
+
+.agent-pill.learning {
+  background: var(--blue-bg);
+  border-color: var(--blue-border);
+  color: var(--blue-ink);
+}
+
+.agent-pill.career {
+  background: var(--peach-bg);
+  border-color: var(--peach-border);
+  color: var(--peach-ink);
+}
+
+.agent-pill.skill {
+  background: var(--sage-bg);
+  border-color: var(--sage-border);
+  color: var(--sage-ink);
+}
+
+.agent-pill.memory {
+  background: var(--yellow-bg);
+  border-color: var(--yellow-border);
+  color: var(--yellow-ink);
+}
+
+.page-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--paper-border-strong);
+}
+
+.page-intro-eyebrow {
+  font-family: var(--font-hand);
+  font-size: 20px;
+  color: var(--blue-ink);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.page-intro h1 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.page-intro p {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+  max-width: 640px;
+}
+
+@keyframes softFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: softFadeUp 0.28s ease both;
+}
+
+@media (max-width: 1020px) {
+  .main-content {
+    padding: 24px 22px 48px;
+  }
+
+  .dashboard-grid,
+  .secondary-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+.notebook-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #29465e;
+  color: #fffefa;
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: 0 10px 26px rgba(41, 70, 94, 0.22);
+  z-index: 60;
+  animation: softFadeUp 0.2s ease both;
+}
+
+@media (max-width: 640px) {
+  .main-content {
+    padding: 18px 14px 40px;
+  }
+
+  .page-intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-intro h1 {
+    font-size: 24px;
   }
 }
