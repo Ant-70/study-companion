@@ -1,0 +1,67 @@
+.study-tip-section {
+  margin-top: 24px;
+}
+
+.study-tip-card {
+  background: var(--blue-bg);
+  border: 1px solid var(--blue-border);
+  border-radius: 16px;
+  padding: 22px 24px;
+}
+
+.study-tip-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.study-tip-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #d6e6f1;
+  color: var(--blue-ink);
+}
+
+.study-tip-heading span {
+  color: #4f728b;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.study-tip-card h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink-deep);
+  margin-bottom: 6px;
+}
+
+.study-tip-card p {
+  max-width: 640px;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.next-tip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--blue-ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.next-tip-btn:hover {
+  color: var(--ink-deep);
+}
