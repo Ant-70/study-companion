@@ -1,5 +1,5 @@
 /**
- * Frontend-only simulation of EduSphere AI's multi-agent Orchestrator.
+ * Frontend-only simulation of luumy's multi-agent Orchestrator.
  * Given a student's prompt, selected agent mode, and current memory/profile,
  * it decides which agents to run, generates parallel task metadata,
  * findings, recommended resources, and a unified assistant response.
@@ -195,7 +195,7 @@ function pickResourcesForQuery(q, selectedAgents) {
       id: "res-gen-resume",
       title: "Writing Strong AI Project Case Studies",
       type: "Article",
-      source: "EduSphere Career Desk",
+      source: "luumy Career Desk",
       duration: "12 min read",
       skillTag: "Career",
       summary: "Turn one student repo into a clear story with metrics, diagrams, and design decisions.",

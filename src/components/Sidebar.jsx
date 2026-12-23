@@ -10,7 +10,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
 } from "lucide-react";
-import { OpenBookDoodle } from "./NotebookDoodles";
+import { BunnyMascot, PottedPlantDoodle, TapeStrip } from "./NotebookDoodles";
 import { useApp } from "../context/AppContext";
 import "./Sidebar.css";
 
@@ -35,15 +35,13 @@ function Sidebar({ activeItem, onNavigate }) {
           type="button"
           className="logo-brand-btn"
           onClick={() => onNavigate("Dashboard")}
-          title="EduSphere AI"
+          title="luumy"
         >
-          <div className="logo-icon">
-            <OpenBookDoodle size={21} color="#2f5a76" />
-          </div>
+          <BunnyMascot size={38} />
 
           {!collapsed && (
             <div className="logo-text-wrap">
-              <h2 className="logo-name">EduSphere AI</h2>
+              <h2 className="logo-name">luumy</h2>
               <span className="logo-tagline hand-note">study notebook</span>
             </div>
           )}
@@ -77,7 +75,9 @@ function Sidebar({ activeItem, onNavigate }) {
               onClick={() => onNavigate(item.name)}
               title={collapsed ? item.name : ""}
             >
-              <Icon size={19} strokeWidth={isActive ? 2.1 : 1.75} />
+              <span className="nav-icon-wrap">
+                <Icon size={17} strokeWidth={isActive ? 2.1 : 1.75} />
+              </span>
 
               {!collapsed && <span>{item.name}</span>}
 
@@ -93,24 +93,35 @@ function Sidebar({ activeItem, onNavigate }) {
         })}
       </nav>
 
-      {/* Bottom Settings + subtle student note */}
+      {/* Bottom Settings + Taped Sticky Note & Potted Plant (from reference UI) */}
       <div className="sidebar-bottom">
-        {!collapsed && (
-          <div className="sidebar-goal-note">
-            <span className="sidebar-goal-label hand-note">current focus</span>
-            <p>{profile.careerGoal}</p>
-          </div>
-        )}
-
         <button
           type="button"
           className={`nav-item ${activeItem === "Settings" ? "active" : ""}`}
           onClick={() => onNavigate("Settings")}
           title={collapsed ? "Settings" : ""}
         >
-          <Settings size={19} strokeWidth={activeItem === "Settings" ? 2.1 : 1.75} />
+          <span className="nav-icon-wrap">
+            <Settings size={17} strokeWidth={activeItem === "Settings" ? 2.1 : 1.75} />
+          </span>
           {!collapsed && <span>Settings</span>}
         </button>
+
+        {!collapsed && (
+          <div className="sidebar-sticky-note">
+            <TapeStrip className="sticky-tape" />
+            <p className="hand-note">
+              Big journeys begin with small steps. ♡
+            </p>
+            <small className="sticky-goal">Goal: {profile.careerGoal}</small>
+          </div>
+        )}
+
+        {!collapsed && (
+          <div className="sidebar-plant-wrap">
+            <PottedPlantDoodle size={62} />
+          </div>
+        )}
       </div>
     </aside>
   );

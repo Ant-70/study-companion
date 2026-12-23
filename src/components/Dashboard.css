@@ -66,17 +66,40 @@
 }
 
 .hero-mascot-wrap {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   flex-shrink: 0;
+  padding-top: 18px;
+  padding-right: 12px;
 }
 
-.mascot-caption {
-  font-size: 16px;
-  color: #708a9d;
-  margin-top: -6px;
-  transform: rotate(-3deg);
+.dash-speech-bubble {
+  position: absolute;
+  top: -6px;
+  right: -2px;
+  background: var(--paper-bg);
+  border: 1px solid var(--paper-border-strong);
+  border-radius: 16px;
+  padding: 4px 12px;
+  font-size: 17px;
+  color: var(--ink);
+  box-shadow: 0 3px 10px rgba(41, 70, 94, 0.06);
+  white-space: nowrap;
+}
+
+.dash-speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 20px;
+  width: 9px;
+  height: 9px;
+  background: var(--paper-bg);
+  border-right: 1px solid var(--paper-border-strong);
+  border-bottom: 1px solid var(--paper-border-strong);
+  transform: rotate(45deg);
 }
 
 /* Prominent AI Chat Input Box */
@@ -355,9 +378,41 @@
   line-height: 1.45;
 }
 
-/* Upcoming Milestones */
+/* Upcoming Milestones (spiral notebook card from reference UI) */
 .milestones-card {
-  padding: 6px 20px;
+  padding: 10px 26px 14px 36px;
+  margin-left: 8px;
+}
+
+.milestones-flower {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.dashboard-bottom-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.dashboard-bottom-row .study-tip-section {
+  flex: 1;
+}
+
+.dash-paper-plane {
+  flex-shrink: 0;
+  opacity: 0.78;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 760px) {
+  .dash-paper-plane {
+    display: none;
+  }
 }
 
 .milestone-row {
@@ -538,11 +593,15 @@
   .hero-mascot-wrap {
     flex-direction: row;
     gap: 10px;
+    padding-top: 0;
   }
 
-  .mascot-caption {
-    margin-top: 0;
-    transform: none;
+  .dash-speech-bubble {
+    position: static;
+  }
+
+  .dash-speech-bubble::after {
+    display: none;
   }
 
   .hero-input-row {

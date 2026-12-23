@@ -44,7 +44,7 @@ export const AGENT_META = {
 };
 
 export const INITIAL_PROFILE = {
-  name: "Aarav Mehta",
+  name: "Ananya",
   avatarInitial: "A",
   major: "B.Tech Computer Science",
   year: "3rd Year Undergraduate",
@@ -52,7 +52,7 @@ export const INITIAL_PROFILE = {
   careerSummary: "Building reliable web apps paired with practical LLM & data workflows.",
   targetTimeline: "August 2027",
   weeklyGoalHours: 14,
-  streakDays: 6,
+  streakDays: 12,
   todayStudyMinutes: 150,
   defaultAgentMode: "auto",
   autoSaveRecommended: false,
@@ -174,7 +174,7 @@ export const INITIAL_LIBRARY = [
     id: "res-5",
     title: "Full-Stack AI Engineer Portfolio Checklist",
     type: "Article",
-    source: "EduSphere Career Desk",
+    source: "luumy Career Desk",
     duration: "15 min read",
     skillTag: "Career",
     origin: "recommended",
@@ -362,7 +362,7 @@ export const INITIAL_MESSAGES = [
       "Preference: Hands-on builds + concise summaries",
     ],
     content: [
-      "Welcome back, Aarav! I coordinated your agents this morning so everything stays lined up with your **Full-Stack AI Engineer** goal.",
+      "Welcome back, Ananya! I coordinated your agents this morning so everything stays lined up with your **Full-Stack AI Engineer** goal.",
       "Here is the cleanest focus for this week:",
       "• **First:** Complete the Vector Embeddings & Semantic Search lab (fits one 75-minute session).\n• **Next:** Add a quick indexing review in PostgreSQL so your queries stay fast.\n• **Then:** Draft a one-page scope for your Study Notes RAG capstone — hiring reviewers love measurable evals.",
       "Ask me anything like you would in ChatGPT, or switch the agent selector below if you want help from just one specialist.",

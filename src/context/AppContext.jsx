@@ -10,18 +10,47 @@ import {
 } from "../data/mockData";
 import { planOrchestration } from "../services/agentOrchestrator";
 
-const STORAGE_KEY = "edusphere_ai_notebook_v1";
+const STORAGE_KEY = "luumy_ai_notebook_v2";
+const ACCOUNTS_KEY = "luumy_accounts_v1";
+const SESSION_KEY = "luumy_session_v1";
+
+const DEFAULT_ACCOUNTS = [
+  {
+    email: "ananya@luumy.app",
+    password: "study123",
+    name: "Ananya",
+  },
+];
 
 const AppContext = createContext(null);
 
-function loadPersistedState() {
+function loadJson(key, fallback = null) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
     return JSON.parse(raw);
   } catch {
-    return null;
+    return fallback;
   }
+}
+
+function loadPersistedState() {
+  return loadJson(STORAGE_KEY, null);
+}
+
+function loadAccounts() {
+  const saved = loadJson(ACCOUNTS_KEY, null);
+  if (Array.isArray(saved) && saved.length > 0) return saved;
+  return DEFAULT_ACCOUNTS;
+}
+
+function formatNameFromEmail(email) {
+  const raw = (email.split("@")[0] || "Student").replace(/[._-]+/g, " ").trim();
+  return raw
+    .split(" ")
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
 }
 
 function formatTimeNow() {
@@ -30,6 +59,11 @@ function formatTimeNow() {
 }
 
 export function AppProvider({ children }) {
+  const [accounts, setAccounts] = useState(() => loadAccounts());
+  const [authUser, setAuthUser] = useState(() => loadJson(SESSION_KEY, null));
+  const [view, setView] = useState(() => (loadJson(SESSION_KEY, null) ? "app" : "landing"));
+  const [authMode, setAuthMode] = useState("login");
+
   const [activePage, setActivePage] = useState("Dashboard");
   const [searchQuery, setSearchQuery] = useState("");
   const [profile, setProfile] = useState(
@@ -93,6 +127,83 @@ export function AppProvider({ children }) {
     }, 2600);
     timersRef.current.push(id);
   }, []);
+
+  // Auth helpers (frontend-only localStorage accounts)
+  const openAuth = useCallback((mode = "login") => {
+    setAuthMode(mode);
+    setView("auth");
+  }, []);
+
+  const loginUser = useCallback(
+    (rawEmail, password) => {
+      const email = rawEmail.trim().toLowerCase();
+      const account = accounts.find((a) => a.email.toLowerCase() === email);
+      if (!account) {
+        return {
+          ok: false,
+          error: "No account found for this email. Switch to Sign up to create one.",
+        };
+      }
+      if (account.password !== password) {
+        return {
+          ok: false,
+          error: "Incorrect password. Please check your password and try again.",
+        };
+      }
+      const session = { email: account.email, name: account.name };
+      setAuthUser(session);
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      setProfile((prev) => ({
+        ...prev,
+        name: account.name,
+        avatarInitial: account.name.charAt(0).toUpperCase(),
+      }));
+      setView("app");
+      setActivePage("Dashboard");
+      showToast(`Welcome back, ${account.name}!`);
+      return { ok: true };
+    },
+    [accounts, showToast]
+  );
+
+  const signupUser = useCallback(
+    (rawEmail, password) => {
+      const email = rawEmail.trim().toLowerCase();
+      const exists = accounts.some((a) => a.email.toLowerCase() === email);
+      if (exists) {
+        return {
+          ok: false,
+          error: "An account with this email already exists. Try logging in instead.",
+        };
+      }
+      const displayName = formatNameFromEmail(email);
+      const newAccount = { email, password, name: displayName };
+      const updated = [...accounts, newAccount];
+      setAccounts(updated);
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(updated));
+
+      const session = { email, name: displayName };
+      setAuthUser(session);
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      setProfile((prev) => ({
+        ...prev,
+        name: displayName,
+        avatarInitial: displayName.charAt(0).toUpperCase(),
+      }));
+      setView("app");
+      setActivePage("Dashboard");
+      showToast(`Welcome to luumy, ${displayName}!`);
+      return { ok: true };
+    },
+    [accounts, showToast]
+  );
+
+  const logoutUser = useCallback(() => {
+    setAuthUser(null);
+    localStorage.removeItem(SESSION_KEY);
+    setView("landing");
+    showToast("Signed out of luumy");
+  }, [showToast]);
 
   // Derived roadmap progress
   const allRoadmapTasks = roadmapPhases.flatMap((phase) => phase.tasks);
@@ -164,7 +275,7 @@ export function AppProvider({ children }) {
             origin: "saved",
             saved: true,
             status: "not_started",
-            summary: resource.summary || "Saved directly from an EduSphere AI conversation.",
+            summary: resource.summary || "Saved directly from a luumy AI conversation.",
             recommendedBy: "Saved from AI Chat",
             note: "Added during conversation.",
           },
@@ -403,6 +514,15 @@ export function AppProvider({ children }) {
   return (
     <AppContext.Provider
       value={{
+        view,
+        setView,
+        authMode,
+        setAuthMode,
+        authUser,
+        openAuth,
+        loginUser,
+        signupUser,
+        logoutUser,
         activePage,
         setActivePage,
         searchQuery,

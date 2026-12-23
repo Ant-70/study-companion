@@ -22,6 +22,9 @@ import {
   PaperclipDoodle,
   TapeStrip,
   CurvedArrowDoodle,
+  SpiralRings,
+  FlowerDoodle,
+  PaperPlaneDoodle,
 } from "./NotebookDoodles";
 import "./Dashboard.css";
 
@@ -91,8 +94,8 @@ function Dashboard() {
           </div>
 
           <div className="hero-mascot-wrap">
-            <BunnyMascot size={126} />
-            <span className="mascot-caption hand-note">ready to study!</span>
+            <div className="dash-speech-bubble hand-note">You&apos;ve got this!</div>
+            <BunnyMascot size={118} />
           </div>
         </div>
 
@@ -115,7 +118,7 @@ function Dashboard() {
               onKeyDown={handleKeyDown}
               placeholder={
                 selectedAgentMode === "auto"
-                  ? "Ask EduSphere AI anything — plan your week, check skill gaps, find tutorials, or prep for internships..."
+                  ? "Ask luumy anything — plan your week, check skill gaps, find tutorials, or prep for internships..."
                   : `Ask your ${AGENT_META[selectedAgentMode].name} directly...`
               }
             />
@@ -279,7 +282,10 @@ function Dashboard() {
             </button>
           </div>
 
-          <div className="milestones-card notebook-card notebook-card-ruled">
+          <div className="milestones-card notebook-card notebook-card-ruled spiral-card">
+            <SpiralRings count={4} />
+            <PaperclipDoodle side="right" />
+            <FlowerDoodle size={34} className="milestones-flower" />
             {upcomingMilestones.length === 0 ? (
               <div className="empty-mini-note">
                 <span className="hand-note">all caught up!</span>
@@ -361,7 +367,10 @@ function Dashboard() {
       </div>
 
       {/* Adapted StudyTip pinned reminder note */}
-      <StudyTip />
+      <div className="dashboard-bottom-row">
+        <StudyTip />
+        <PaperPlaneDoodle className="dash-paper-plane" />
+      </div>
     </div>
   );
 }

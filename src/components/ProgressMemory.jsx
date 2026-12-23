@@ -143,7 +143,7 @@ function ProgressMemory() {
             </div>
             <textarea
               rows={2}
-              placeholder="Write what EduSphere AI should remember about you..."
+              placeholder="Write what luumy should remember about you..."
               value={value}
               onChange={(e) => setValue(e.target.value)}
             />

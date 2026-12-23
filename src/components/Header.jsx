@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Search, Bell, ChevronDown, CheckCircle2, Sparkles } from "lucide-react";
+import { Search, Bell, ChevronDown, CheckCircle2, Sparkles, Settings, LogOut } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import "./Header.css";
 
@@ -9,7 +9,7 @@ const PAGE_LABELS = {
   "My Library": { title: "My Library", note: "saved & recommended" },
   "My Roadmap": { title: "My Roadmap", note: "step by step pathway" },
   "Agent Activity": { title: "Agent Activity", note: "live orchestration log" },
-  "My Progress & Memory": { title: "My Progress & Memory", note: "what edusphere remembers" },
+  "My Progress & Memory": { title: "My Progress & Memory", note: "what luumy remembers" },
   Settings: { title: "Settings", note: "notebook preferences" },
 };
 
@@ -22,15 +22,21 @@ function Header() {
     profile,
     agentRuns,
     isOrchestrating,
+    logoutUser,
   } = useApp();
 
   const [showNotifs, setShowNotifs] = useState(false);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
   const notifRef = useRef(null);
+  const profileRef = useRef(null);
 
   useEffect(() => {
     const handleClick = (e) => {
       if (notifRef.current && !notifRef.current.contains(e.target)) {
         setShowNotifs(false);
+      }
+      if (profileRef.current && !profileRef.current.contains(e.target)) {
+        setShowProfileMenu(false);
       }
     };
     document.addEventListener("mousedown", handleClick);
@@ -142,19 +148,48 @@ function Header() {
           )}
         </div>
 
-        <button
-          type="button"
-          className="profile-btn"
-          onClick={() => setActivePage("Settings")}
-          title="Open Settings & Profile"
-        >
-          <div className="profile-avatar">{profile.avatarInitial}</div>
-          <div className="profile-info">
-            <span className="profile-name">{profile.name}</span>
-            <span className="profile-role">{profile.year}</span>
-          </div>
-          <ChevronDown size={15} />
-        </button>
+        <div className="profile-menu-wrap" ref={profileRef}>
+          <button
+            type="button"
+            className="profile-btn"
+            onClick={() => setShowProfileMenu((v) => !v)}
+            title="Account menu"
+          >
+            <div className="profile-avatar">{profile.avatarInitial}</div>
+            <div className="profile-info">
+              <span className="profile-name">{profile.name}</span>
+              <span className="profile-role">{profile.year}</span>
+            </div>
+            <ChevronDown size={15} />
+          </button>
+
+          {showProfileMenu && (
+            <div className="profile-popover notebook-card">
+              <button
+                type="button"
+                className="profile-popover-item"
+                onClick={() => {
+                  setActivePage("Settings");
+                  setShowProfileMenu(false);
+                }}
+              >
+                <Settings size={14} />
+                <span>Settings</span>
+              </button>
+              <button
+                type="button"
+                className="profile-popover-item danger"
+                onClick={() => {
+                  setShowProfileMenu(false);
+                  logoutUser();
+                }}
+              >
+                <LogOut size={14} />
+                <span>Log out</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

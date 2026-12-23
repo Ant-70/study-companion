@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Lightbulb, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { STUDY_TIPS } from "../data/mockData";
-import { TapeStrip } from "./NotebookDoodles";
+import { PencilDoodle } from "./NotebookDoodles";
 import "./StudyTip.css";
 
 function StudyTip() {
@@ -14,22 +14,18 @@ function StudyTip() {
   return (
     <section className="study-tip-section">
       <div className="study-tip-card notebook-card">
-        <TapeStrip />
-        <div className="study-tip-heading">
-          <div className="study-tip-icon">
-            <Lightbulb size={18} />
-          </div>
-          <span className="hand-note">a little notebook reminder</span>
+        <span className="quote-mark" aria-hidden="true">“</span>
+        <div className="study-tip-body">
+          <p className="study-tip-quote hand-note">
+            {STUDY_TIPS[currentTip].title}
+          </p>
+          <p className="study-tip-desc">{STUDY_TIPS[currentTip].description}</p>
+          <button type="button" className="next-tip-btn" onClick={nextTip}>
+            Next note
+            <ArrowRight size={13} />
+          </button>
         </div>
-
-        <h3>{STUDY_TIPS[currentTip].title}</h3>
-
-        <p>{STUDY_TIPS[currentTip].description}</p>
-
-        <button type="button" className="next-tip-btn" onClick={nextTip}>
-          Next note
-          <ArrowRight size={14} />
-        </button>
+        <PencilDoodle size={34} className="study-tip-pencil" />
       </div>
     </section>
   );

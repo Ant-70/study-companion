@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { RotateCcw, Save } from "lucide-react";
+import { RotateCcw, Save, LogOut } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import AgentSelector from "./AgentSelector";
 import "./SettingsPage.css";
 
 function SettingsPage() {
-  const { profile, updateProfile, resetDemoData } = useApp();
+  const { profile, updateProfile, resetDemoData, logoutUser, authUser } = useApp();
 
   const [name, setName] = useState(profile.name);
   const [careerGoal, setCareerGoal] = useState(profile.careerGoal);
@@ -146,6 +146,21 @@ function SettingsPage() {
               }
             />
           </label>
+
+          <div className="reset-zone">
+            <div>
+              <strong>Account session</strong>
+              <span>
+                {authUser?.email
+                  ? `Signed in as ${authUser.email}`
+                  : "Return to the luumy landing & login page."}
+              </span>
+            </div>
+            <button type="button" className="reset-btn" onClick={logoutUser}>
+              <LogOut size={14} />
+              <span>Log out</span>
+            </button>
+          </div>
 
           <div className="reset-zone">
             <div>
